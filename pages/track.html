@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Track Order – Hamisi's Mall</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/pages.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> +254 700 000 000</span>
+    <span class="topbar-links"><a href="../index.html">← Home</a></span>
+  </div>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-h">H</span>amisi's <span class="logo-mall">Mall</span></a>
+      <nav class="header-actions" style="margin-left:auto;">
+        <a href="../index.html" class="action-btn"><i class="fa fa-home"></i><span>Home</span></a>
+        <a href="cart.html" class="action-btn cart-btn">
+          <i class="fa fa-shopping-cart"></i><span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="page-title"><i class="fa fa-map-marker-alt"></i> Track My Order</div>
+  <main class="simple-page">
+    <div class="track-card">
+      <h2>Enter Your Order Number</h2>
+      <p>Use the order number sent to your email or SMS to track your delivery.</p>
+      <form class="track-form" onsubmit="trackOrder(event)">
+        <input type="text" id="orderNum" placeholder="e.g. HM-2024-00123" required/>
+        <button type="submit"><i class="fa fa-search"></i> Track</button>
+      </form>
+      <div id="trackResult" style="display:none;">
+        <div class="track-status">
+          <div class="track-step done"><i class="fa fa-check-circle"></i><span>Order Placed</span></div>
+          <div class="track-line done"></div>
+          <div class="track-step done"><i class="fa fa-box"></i><span>Processing</span></div>
+          <div class="track-line done"></div>
+          <div class="track-step active"><i class="fa fa-truck"></i><span>In Transit</span></div>
+          <div class="track-line"></div>
+          <div class="track-step"><i class="fa fa-home"></i><span>Delivered</span></div>
+        </div>
+        <div class="track-info">
+          <p><strong>Order:</strong> <span id="trackOrderNum"></span></p>
+          <p><strong>Status:</strong> <span style="color:#2a9d8f;font-weight:700;">In Transit – Nairobi CBD</span></p>
+          <p><strong>Estimated Delivery:</strong> Today, 4:00 PM – 7:00 PM</p>
+          <p><strong>Courier:</strong> Hamisi's Mall Express</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => updateCartCount());
+    function trackOrder(e) {
+      e.preventDefault();
+      document.getElementById("trackOrderNum").textContent = document.getElementById("orderNum").value;
+      document.getElementById("trackResult").style.display = "block";
+      showToast("Order found! Showing tracking details.");
+    }
+  </script>
+</body>
+</html>

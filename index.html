@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hamisi's Mall – Shop Everything</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> +254 700 000 000</span>
+    <span><i class="fa fa-envelope"></i> support@hamisismall.co.ke</span>
+    <span class="topbar-links">
+      <a href="pages/seller.html">Sell on Hamisi's Mall</a>
+      <a href="pages/track.html">Track Order</a>
+      <a href="pages/account.html">My Account</a>
+    </span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-h">H</span>amisi's <span class="logo-mall">Mall</span>
+      </a>
+      <form class="search-bar" id="searchForm">
+        <input type="text" id="searchInput" placeholder="Search for products, brands, categories…"/>
+        <button type="submit"><i class="fa fa-search"></i></button>
+      </form>
+      <nav class="header-actions">
+        <a href="pages/account.html" class="action-btn"><i class="fa fa-user"></i><span>Account</span></a>
+        <a href="pages/wishlist.html" class="action-btn"><i class="fa fa-heart"></i><span>Wishlist</span></a>
+        <a href="pages/cart.html" class="action-btn cart-btn">
+          <i class="fa fa-shopping-cart"></i><span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+    <nav class="category-nav">
+      <ul>
+        <li><a href="#" onclick="filterCategory('all')"><i class="fa fa-th"></i> All</a></li>
+        <li><a href="#" onclick="filterCategory('phones')"><i class="fa fa-mobile-alt"></i> Phones</a></li>
+        <li><a href="#" onclick="filterCategory('electronics')"><i class="fa fa-laptop"></i> Electronics</a></li>
+        <li><a href="#" onclick="filterCategory('fashion')"><i class="fa fa-tshirt"></i> Fashion</a></li>
+        <li><a href="#" onclick="filterCategory('home')"><i class="fa fa-couch"></i> Home &amp; Living</a></li>
+        <li><a href="#" onclick="filterCategory('beauty')"><i class="fa fa-spa"></i> Beauty</a></li>
+        <li><a href="#" onclick="filterCategory('sports')"><i class="fa fa-futbol"></i> Sports</a></li>
+        <li><a href="#" onclick="filterCategory('groceries')"><i class="fa fa-shopping-basket"></i> Groceries</a></li>
+        <li><a href="pages/deals.html" class="flash"><i class="fa fa-bolt"></i> Flash Deals</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-slides" id="heroSlides">
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400&q=80" alt="Mega Sale" class="slide-bg-img"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>Mega Sale – Up to 70% Off!</h1>
+          <p>Shop the biggest deals on phones, fashion &amp; more.</p>
+          <a href="#products" class="btn-hero">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=80" alt="New Arrivals" class="slide-bg-img"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>New Arrivals Every Day</h1>
+          <p>Fresh products across all categories.</p>
+          <a href="#products" class="btn-hero">Explore</a>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1518710843675-2540dd79065c?w=1400&q=80" alt="Free Delivery" class="slide-bg-img"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <h1>Free Delivery in Nairobi</h1>
+          <p>Orders above KES 2,000 delivered free.</p>
+          <a href="#products" class="btn-hero">Order Now</a>
+        </div>
+      </div>
+    </div>
+    <button class="slide-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="slide-btn next" onclick="changeSlide(1)">&#10095;</button>
+    <div class="slide-dots" id="slideDots"></div>
+  </section>
+
+  <!-- PROMO STRIP -->
+  <section class="promo-strip">
+    <div class="promo-card"><i class="fa fa-truck"></i><div><strong>Free Delivery</strong><p>On orders over KES 2,000</p></div></div>
+    <div class="promo-card"><i class="fa fa-undo"></i><div><strong>Easy Returns</strong><p>7-day hassle-free returns</p></div></div>
+    <div class="promo-card"><i class="fa fa-shield-alt"></i><div><strong>Secure Payment</strong><p>M-Pesa, Cards &amp; more</p></div></div>
+    <div class="promo-card"><i class="fa fa-headset"></i><div><strong>24/7 Support</strong><p>Always here to help</p></div></div>
+  </section>
+
+  <!-- FLASH DEALS -->
+  <section class="flash-deals">
+    <div class="section-header">
+      <h2><i class="fa fa-bolt"></i> Flash Deals</h2>
+      <div class="countdown" id="countdown">
+        <span id="cdH">00</span>h : <span id="cdM">00</span>m : <span id="cdS">00</span>s
+      </div>
+      <a href="pages/deals.html" class="see-all">See All &rarr;</a>
+    </div>
+    <div class="products-grid" id="flashGrid"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="category-highlights">
+    <h2>Shop by Category</h2>
+    <div class="cat-grid">
+      <a href="#" onclick="filterCategory('phones')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80" alt="Phones"/>
+        <span>Phones</span>
+      </a>
+      <a href="#" onclick="filterCategory('electronics')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=300&q=80" alt="Electronics"/>
+        <span>Electronics</span>
+      </a>
+      <a href="#" onclick="filterCategory('fashion')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=300&q=80" alt="Fashion"/>
+        <span>Fashion</span>
+      </a>
+      <a href="#" onclick="filterCategory('home')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=300&q=80" alt="Home"/>
+        <span>Home &amp; Living</span>
+      </a>
+      <a href="#" onclick="filterCategory('beauty')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=300&q=80" alt="Beauty"/>
+        <span>Beauty</span>
+      </a>
+      <a href="#" onclick="filterCategory('sports')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=300&q=80" alt="Sports"/>
+        <span>Sports</span>
+      </a>
+      <a href="#" onclick="filterCategory('groceries')" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&q=80" alt="Groceries"/>
+        <span>Groceries</span>
+      </a>
+      <a href="pages/deals.html" class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=300&q=80" alt="Deals"/>
+        <span>All Deals</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <div class="filter-bar">
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">Load More Products</button>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="brand-banner">
+    <h2>Top Brands</h2>
+    <div class="brands-row">
+      <div class="brand-logo">Samsung</div>
+      <div class="brand-logo">Apple</div>
+      <div class="brand-logo">Nike</div>
+      <div class="brand-logo">Adidas</div>
+      <div class="brand-logo">Sony</div>
+      <div class="brand-logo">LG</div>
+      <div class="brand-logo">Tecno</div>
+      <div class="brand-logo">Infinix</div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <h2>Get Exclusive Deals in Your Inbox</h2>
+      <p>Subscribe and be the first to know about flash sales and new arrivals.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Enter your email address" required/>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Hamisi's Mall</h3>
+        <p>Your one-stop shop for everything you need, delivered to your doorstep across Kenya.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/deals.html">Flash Deals</a></li>
+          <li><a href="pages/account.html">My Account</a></li>
+          <li><a href="pages/cart.html">Cart</a></li>
+          <li><a href="pages/seller.html">Sell With Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Customer Service</h3>
+        <ul>
+          <li><a href="pages/faq.html">FAQ</a></li>
+          <li><a href="pages/returns.html">Returns Policy</a></li>
+          <li><a href="pages/track.html">Track My Order</a></li>
+          <li><a href="pages/privacy.html">Privacy Policy</a></li>
+          <li><a href="pages/terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p><i class="fa fa-phone"></i> +254 700 000 000</p>
+        <p><i class="fa fa-envelope"></i> support@hamisismall.co.ke</p>
+        <p><i class="fa fa-map-marker-alt"></i> Nairobi, Kenya</p>
+        <div class="payment-icons">
+          <span class="pay-badge">M-Pesa</span>
+          <span class="pay-badge">Visa</span>
+          <span class="pay-badge">Mastercard</span>
+          <span class="pay-badge">Airtel</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Hamisi's Mall. All rights reserved. | Built with ❤️ in Kenya</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>Your Cart</h3>
+      <button onclick="closeCart()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">KES 0</strong></div>
+      <a href="pages/cart.html" class="btn-checkout">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

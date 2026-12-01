@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Wishlist – Hamisi's Mall</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/pages.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> +254 700 000 000</span>
+    <span class="topbar-links"><a href="../index.html">← Home</a></span>
+  </div>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-h">H</span>amisi's <span class="logo-mall">Mall</span></a>
+      <nav class="header-actions" style="margin-left:auto;">
+        <a href="../index.html" class="action-btn"><i class="fa fa-home"></i><span>Home</span></a>
+        <a href="cart.html" class="action-btn cart-btn">
+          <i class="fa fa-shopping-cart"></i><span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="page-title"><i class="fa fa-heart"></i> My Wishlist</div>
+  <main style="max-width:1200px;margin:32px auto;padding:0 24px;">
+    <div id="wishlistContent"></div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header"><h3>Your Cart</h3><button onclick="closeCart()"><i class="fa fa-times"></i></button></div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-total">Total: <strong id="cartTotal">KES 0</strong></div>
+      <a href="cart.html" class="btn-checkout">Proceed to Checkout</a>
+    </div>
+  </aside>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => { updateCartCount(); renderWishlistPage(); });
+    function renderWishlistPage() {
+      const el = document.getElementById("wishlistContent");
+      if (wishlist.length === 0) {
+        el.innerHTML = `<div style="text-align:center;padding:60px 20px;color:#999;">
+          <i class="fa fa-heart" style="font-size:3.5rem;margin-bottom:16px;display:block;color:#e63946;"></i>
+          <h2>Your wishlist is empty</h2>
+          <p style="margin:12px 0 24px;">Save items you love and find them here.</p>
+          <a href="../index.html" class="btn-load-more" style="display:inline-block;">Start Shopping</a></div>`;
+        return;
+      }
+      const items = PRODUCTS.filter(p => wishlist.includes(p.id));
+      el.innerHTML = `<div class="section-header">
+        <h2>${items.length} item${items.length!==1?"s":""} in your wishlist</h2>
+        <button onclick="clearWishlist()" style="color:#e63946;font-size:.88rem;font-weight:600;cursor:pointer;background:none;border:none;">
+          <i class="fa fa-trash"></i> Clear All</button></div>
+        <div class="products-grid">${items.map(p=>productCardHTML(p)).join("")}</div>`;
+    }
+    function clearWishlist() {
+      wishlist.length = 0;
+      localStorage.removeItem("hm_wishlist");
+      renderWishlistPage();
+      showToast("Wishlist cleared.");
+    }
+  </script>
+</body>
+</html>

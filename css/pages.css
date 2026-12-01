@@ -1,0 +1,77 @@
+/* HAMISI'S MALL – Pages CSS */
+
+/* ACCOUNT */
+.account-page{max-width:520px;margin:40px auto;padding:0 24px}
+.account-tabs{display:flex;margin-bottom:24px;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.10)}
+.tab-btn{flex:1;padding:12px;font-size:.95rem;font-weight:600;background:#e9ecef;color:#6c757d;transition:background .25s,color .25s;cursor:pointer;border:none}
+.tab-btn.active{background:#e63946;color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.auth-card{background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.10);padding:32px 28px}
+.auth-card.wide{max-width:680px;margin:0 auto}
+.auth-card h2{font-size:1.3rem;font-weight:800;color:#1d3557;margin-bottom:24px}
+.auth-card h2 i{margin-right:8px;color:#e63946}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:#1a1a2e;margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:1.5px solid #e9ecef;border-radius:8px;font-size:.9rem;outline:none;transition:border-color .25s;font-family:inherit;resize:vertical}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#e63946}
+.form-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:.85rem}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checkbox-label{display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer}
+.link-small{color:#e63946;font-size:.83rem}
+.btn-submit{width:100%;background:#e63946;color:#fff;padding:13px;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .25s;border:none;margin-top:4px}
+.btn-submit:hover{background:#1d3557}
+.auth-switch{text-align:center;margin-top:16px;font-size:.85rem;color:#6c757d}
+.auth-switch a{color:#e63946;font-weight:600}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:#6c757d;font-size:.82rem}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid #e9ecef}
+.social-login{display:flex;gap:10px}
+.social-btn{flex:1;padding:10px;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .25s;border:none}
+.social-btn:hover{opacity:.85}
+.social-btn.google{background:#fff;color:#333;border:1.5px solid #ddd}
+.social-btn.facebook{background:#1877F2;color:#fff}
+
+/* TRACK */
+.simple-page{max-width:760px;margin:40px auto;padding:0 24px}
+.track-card{background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.10);padding:36px 32px;text-align:center}
+.track-card h2{font-size:1.3rem;font-weight:800;color:#1d3557;margin-bottom:10px}
+.track-card p{color:#6c757d;font-size:.9rem;margin-bottom:24px}
+.track-form{display:flex;border-radius:32px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.10);max-width:480px;margin:0 auto 32px}
+.track-form input{flex:1;padding:12px 20px;border:none;font-size:.95rem;outline:none}
+.track-form button{background:#e63946;color:#fff;padding:12px 24px;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:6px;cursor:pointer;border:none}
+.track-result{text-align:left}
+.track-status{display:flex;align-items:center;margin-bottom:28px;overflow-x:auto;padding:8px 0}
+.track-step{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:#6c757d;min-width:70px}
+.track-step i{font-size:1.5rem}
+.track-step.done i{color:#2a9d8f}
+.track-step.active i{color:#e63946}
+.track-line{flex:1;height:3px;background:#e9ecef;min-width:32px}
+.track-line.done{background:#2a9d8f}
+.track-info p{font-size:.9rem;margin-bottom:8px;color:#1a1a2e}
+
+/* SELLER */
+.seller-hero{background:linear-gradient(135deg,#2a9d8f,#1d3557);color:#fff;text-align:center;padding:60px 24px;border-radius:8px;margin-bottom:36px}
+.seller-hero h1{font-size:2rem;font-weight:900;margin-bottom:12px}
+.seller-hero p{font-size:1rem;opacity:.9;margin-bottom:24px}
+.seller-benefits{margin-bottom:36px}
+.seller-benefits h2{font-size:1.3rem;font-weight:800;color:#1d3557;margin-bottom:20px;text-align:center}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.benefit-card{background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.10);padding:24px 20px;text-align:center}
+.benefit-card i{font-size:2rem;color:#e63946;margin-bottom:10px;display:block}
+.benefit-card h3{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.benefit-card p{font-size:.82rem;color:#6c757d;line-height:1.6}
+
+/* INFO PAGES */
+.info-page{background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.10);padding:36px 40px}
+.info-page h1{font-size:1.6rem;color:#1d3557;margin-bottom:20px;border-bottom:2px solid #e63946;padding-bottom:12px}
+.info-page h2{font-size:1.1rem;color:#1d3557;margin:24px 0 10px}
+.info-page p{font-size:.9rem;color:#444;line-height:1.8;margin-bottom:12px}
+.info-page ul{margin:10px 0 16px 20px}
+.info-page ul li{font-size:.9rem;color:#444;margin-bottom:6px;line-height:1.7}
+
+@media(max-width:600px){
+  .form-row-2{grid-template-columns:1fr}
+  .auth-card{padding:24px 18px}
+  .info-page{padding:24px 18px}
+  .track-card{padding:24px 16px}
+}

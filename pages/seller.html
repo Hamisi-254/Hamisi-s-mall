@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sell on Hamisi's Mall</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/pages.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> +254 700 000 000</span>
+    <span class="topbar-links"><a href="../index.html">← Home</a></span>
+  </div>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-h">H</span>amisi's <span class="logo-mall">Mall</span></a>
+    </div>
+  </header>
+  <div class="page-title" style="background:#2a9d8f;"><i class="fa fa-store"></i> Sell on Hamisi's Mall</div>
+  <main style="max-width:760px;margin:40px auto;padding:0 24px;">
+    <section class="seller-hero">
+      <h1>Grow Your Business with Us</h1>
+      <p>Join thousands of sellers reaching millions of customers across Kenya.</p>
+      <a href="#seller-form" class="btn-hero" style="background:#f4a261;color:#1a1a2e;">Start Selling Today</a>
+    </section>
+    <section class="seller-benefits">
+      <h2>Why Sell on Hamisi's Mall?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card"><i class="fa fa-users"></i><h3>Millions of Buyers</h3><p>Access Kenya's largest online marketplace with buyers from every county.</p></div>
+        <div class="benefit-card"><i class="fa fa-truck"></i><h3>Logistics Support</h3><p>We handle delivery nationwide so you can focus on your products.</p></div>
+        <div class="benefit-card"><i class="fa fa-chart-line"></i><h3>Seller Dashboard</h3><p>Track sales, revenue, and customer data in real time.</p></div>
+        <div class="benefit-card"><i class="fa fa-mobile-alt"></i><h3>M-Pesa Payouts</h3><p>Receive earnings directly to your M-Pesa every week.</p></div>
+      </div>
+    </section>
+    <div class="auth-card wide" id="seller-form">
+      <h2><i class="fa fa-user-tie"></i> Seller Registration</h2>
+      <form onsubmit="registerSeller(event)">
+        <div class="form-row-2">
+          <div class="form-group"><label>Business Name</label><input type="text" placeholder="e.g. Hamisi Electronics" required/></div>
+          <div class="form-group"><label>Business Category</label>
+            <select required>
+              <option value="">Select category</option>
+              <option>Phones &amp; Electronics</option>
+              <option>Fashion &amp; Clothing</option>
+              <option>Home &amp; Living</option>
+              <option>Beauty &amp; Health</option>
+              <option>Sports &amp; Outdoors</option>
+              <option>Groceries</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Contact Name</label><input type="text" placeholder="Your full name" required/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+254 7XX XXX XXX" required/></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="business@email.com" required/></div>
+        <div class="form-group"><label>Location / Town</label><input type="text" placeholder="e.g. Nairobi, Mombasa, Kisumu…" required/></div>
+        <div class="form-group"><label>Brief description of your products</label><textarea rows="3" placeholder="Tell us what you sell…" required></textarea></div>
+        <button type="submit" class="btn-submit">Submit Application</button>
+      </form>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    function registerSeller(e) { e.preventDefault(); showToast("🎉 Application submitted! We'll contact you within 24 hours."); e.target.reset(); }
+  </script>
+</body>
+</html>
